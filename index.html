@@ -237,9 +237,9 @@
     .screening-player .trailer-play-disc{width:64px;height:64px;font-size:24px}
   }
   .screening-countdown{
-    position:absolute;top:0;left:0;right:0;z-index:6;pointer-events:none;
+    position:relative;
     display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-    background:rgba(0,0,0,.86);border-bottom:1px solid rgba(217,180,91,.75);
+    background:rgba(0,0,0,.86);border:1px solid rgba(217,180,91,.75);border-radius:12px;margin:0 auto 16px;
     padding:10px 14px;text-align:center;
   }
   .screening-countdown .cd-label{
@@ -434,24 +434,24 @@
   <section class="screening-sec" id="screening" aria-labelledby="screening-h">
     <div class="film-band" aria-hidden="true"></div>
     <div class="screening-in">
-      <p class="sec-label">Tomorrow's screening · Friday, November 27 · 6:00 PM – 9:00 PM</p>
+      <p class="sec-label">Test broadcast · On air now · Through Wednesday, December 2 · 5:00 PM Pacific</p>
       <h2 id="screening-h">Rip the Runway — The Full Show</h2>
-      <p class="screening-line">Tomorrow's showing — Friday, November 27 — right here at the top: the full show — all 44 walks and the finale — playing through the 6:00 PM to 9:00 PM window. Tap play and it runs; replay it any time from the player.</p>
-      <div class="screening-screen" id="screening-screen">
-        <div class="screening-player" id="screening-player">
-          <button type="button" class="trailer-facade" id="screening-play" aria-label="Play tomorrow's screening — Rip the Runway, the full show">
-            <span class="trailer-play-disc" aria-hidden="true">▶</span>
-            <span class="trailer-facade-title">RIP THE RUNWAY — THE FULL SHOW</span>
-            <span class="trailer-facade-sub">Tap to play tomorrow's screening — Friday 6:00 PM</span>
-          </button>
-        </div>
-        <div class="screening-countdown" id="screening-countdown" role="timer" aria-live="off" aria-label="Countdown to tomorrow's showing, Friday November 27 at 6 PM Pacific">
+      <p class="screening-line">Our test broadcast — right here at the top of our own page: the full show — all 44 walks and the finale — on air through Wednesday, December 2 at 5:00 PM Pacific. Tap play and it runs; replay it any time from the player.</p>
+      <div class="screening-countdown" id="screening-countdown" role="timer" aria-live="off" aria-label="Test broadcast — on air through Wednesday, December 2 at 5 PM Pacific">
           <span class="cd-label"><span class="cd-live-dot" aria-hidden="true"></span><span id="cd-label-text">Showing starts in</span></span>
           <span class="cd-time" id="cd-time">--<small>day</small> --<small>hrs</small> --<small>min</small> --<small>sec</small></span>
-          <span class="cd-sub" id="cd-sub">Tomorrow · Friday, November 27 · 6:00 PM – 9:00 PM Pacific</span>
+          <span class="cd-sub" id="cd-sub">On air now · Test broadcast · through Wednesday, December 2 · 5:00 PM Pacific</span>
+      </div>
+      <div class="screening-screen" id="screening-screen">
+        <div class="screening-player" id="screening-player">
+          <button type="button" class="trailer-facade" id="screening-play" aria-label="Play the test broadcast — Rip the Runway, the full show">
+            <span class="trailer-play-disc" aria-hidden="true">▶</span>
+            <span class="trailer-facade-title">RIP THE RUNWAY — THE FULL SHOW</span>
+            <span class="trailer-facade-sub">Tap to play the test broadcast</span>
+          </button>
         </div>
       </div>
-      <p class="trailer-fallback">If the screening box stays black, <a href="https://drive.google.com/file/d/1bOgGhy1CaXc_dTjRnejIcjuDpshITRCC/preview" target="_blank" rel="noopener">watch the full show full-screen&nbsp;→</a></p>
+      <p class="trailer-fallback">If the screening box stays black, tap the full-screen button on the player — or <a href="https://youtu.be/dR3ErpeF5s8" target="_blank" rel="noopener">watch the broadcast on YouTube&nbsp;→</a></p>
     </div>
     <div class="film-band" aria-hidden="true"></div>
   </section>
@@ -774,13 +774,13 @@
     return frame;
   }
 
-  /* ---------- Tomorrow's screening (Friday): the full show, top of the page ---------- */
-  var SCREENING_SRC = "https://drive.google.com/file/d/1bOgGhy1CaXc_dTjRnejIcjuDpshITRCC/preview";
+  /* ---------- Test broadcast: the full show, top of the page ---------- */
+  var SCREENING_SRC = "https://www.youtube.com/embed/dR3ErpeF5s8";
   var screeningPlayer = document.getElementById("screening-player");
   var screeningPlay = document.getElementById("screening-play");
   if (screeningPlayer && screeningPlay){
     screeningPlay.addEventListener("click", function(){
-      loadDrivePlayer(screeningPlayer, SCREENING_SRC, "Tomorrow's screening — Rip the Runway, the full show (full video)", "The screening didn't load inside this box.", "Watch the full show full-screen");
+      loadDrivePlayer(screeningPlayer, SCREENING_SRC, "Test broadcast — Rip the Runway, the full show (full video)", "The broadcast didn't load inside this box.", "Watch the broadcast on YouTube");
     });
   }
 
@@ -791,9 +791,9 @@
     var timeEl = document.getElementById("cd-time");
     var subEl = document.getElementById("cd-sub");
     if (!box || !labelEl || !timeEl) return;
-    // Tomorrow's showing — Fri Nov 27, 2026, 6:00–9:00 PM Pacific (PST, UTC-8)
-    var SHOW_START = Date.parse("2026-11-27T18:00:00-08:00");
-    var SHOW_END = Date.parse("2026-11-27T21:00:00-08:00");
+    // Test broadcast — Sun Nov 29, 2026 5:00 PM → Wed Dec 2, 2026 5:00 PM Pacific (PST, UTC-8)
+    var SHOW_START = Date.parse("2026-11-29T17:00:00-08:00");
+    var SHOW_END = Date.parse("2026-12-02T17:00:00-08:00");
     // Next runway showing — Block 2, Fri Dec 11, 2026, 6:00 PM Pacific
     var NEXT_START = Date.parse("2026-12-11T18:00:00-08:00");
     var NEXT_END = Date.parse("2026-12-11T21:00:00-08:00");
@@ -813,16 +813,16 @@
       var now = Date.now();
       box.classList.remove("is-live");
       if (now < SHOW_START){
-        labelEl.textContent = "Showing starts in";
-        if (subEl) subEl.textContent = "Tomorrow · Friday, November 27 · 6:00 PM – 9:00 PM Pacific";
+        labelEl.textContent = "Broadcast starts in";
+        if (subEl) subEl.textContent = "Test broadcast · Sunday, November 29 · 5:00 PM Pacific";
         renderTime(SHOW_START - now);
-        box.setAttribute("aria-label", "Countdown to tomorrow's showing, Friday November 27 at 6 PM Pacific");
+        box.setAttribute("aria-label", "Countdown to the test broadcast");
       } else if (now < SHOW_END){
         box.classList.add("is-live");
-        labelEl.textContent = "Now showing — ends in";
-        if (subEl) subEl.textContent = "Live now · Rip the Runway — The Full Show · until 9:00 PM Pacific";
+        labelEl.textContent = "On air — broadcast ends in";
+        if (subEl) subEl.textContent = "On air now · Rip the Runway — The Full Show · through Wednesday, December 2 · 5:00 PM Pacific";
         renderTime(SHOW_END - now);
-        box.setAttribute("aria-label", "Now showing. Time remaining in the showing");
+        box.setAttribute("aria-label", "On air now. Time remaining in the test broadcast");
       } else if (now < NEXT_START){
         labelEl.textContent = "Next showing starts in";
         if (subEl) subEl.textContent = "Block 2 · Friday, December 11 · 6:00 PM – 9:00 PM Pacific";
