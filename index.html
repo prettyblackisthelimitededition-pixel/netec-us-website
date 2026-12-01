@@ -436,7 +436,7 @@
     <div class="screening-in">
       <p class="sec-label">Test broadcast · On air now · Through Wednesday, December 2 · 5:00 PM Pacific</p>
       <h2 id="screening-h">Rip the Runway — The Full Show</h2>
-      <p class="screening-line">Our test broadcast — right here at the top of our own page: the full show — all 44 walks and the finale — on air through Wednesday, December 2 at 5:00 PM Pacific. Tap play and it runs; replay it any time from the player.</p>
+      <p class="screening-line">Our test broadcast — right here at the top of our own page: the full show — all 44 walks and the finale — on air through Wednesday, December 2 at 5:00 PM Pacific. It starts playing the moment you arrive — tap the speaker button on the player for sound, and replay it any time.</p>
       <div class="screening-countdown" id="screening-countdown" role="timer" aria-live="off" aria-label="Test broadcast — on air through Wednesday, December 2 at 5 PM Pacific">
           <span class="cd-label"><span class="cd-live-dot" aria-hidden="true"></span><span id="cd-label-text">Showing starts in</span></span>
           <span class="cd-time" id="cd-time">--<small>day</small> --<small>hrs</small> --<small>min</small> --<small>sec</small></span>
@@ -447,11 +447,11 @@
           <button type="button" class="trailer-facade" id="screening-play" aria-label="Play the test broadcast — Rip the Runway, the full show">
             <span class="trailer-play-disc" aria-hidden="true">▶</span>
             <span class="trailer-facade-title">RIP THE RUNWAY — THE FULL SHOW</span>
-            <span class="trailer-facade-sub">Tap to play the test broadcast</span>
+            <span class="trailer-facade-sub">The broadcast starts on its own — tap the speaker for sound</span>
           </button>
         </div>
       </div>
-      <p class="trailer-fallback">If the screening box stays black, tap the full-screen button on the player — or <a href="https://youtu.be/dR3ErpeF5s8" target="_blank" rel="noopener">watch the broadcast on YouTube&nbsp;→</a></p>
+      <p class="trailer-fallback">The broadcast starts playing on its own, muted — tap the speaker button on the player to turn the sound on. If the box stays black, tap the full-screen button — or <a href="https://youtu.be/dR3ErpeF5s8" target="_blank" rel="noopener">watch the broadcast on YouTube&nbsp;→</a></p>
     </div>
     <div class="film-band" aria-hidden="true"></div>
   </section>
@@ -776,9 +776,16 @@
 
   /* ---------- Test broadcast: the full show, top of the page ---------- */
   var SCREENING_SRC = "https://www.youtube.com/embed/dR3ErpeF5s8";
+  var SCREENING_AUTOPLAY_SRC = SCREENING_SRC + "?autoplay=1&mute=1&playsinline=1&rel=0";
   var screeningPlayer = document.getElementById("screening-player");
   var screeningPlay = document.getElementById("screening-play");
   if (screeningPlayer && screeningPlay){
+    /* Autoplay on arrival (her word, Dec 1): the broadcast starts playing
+       muted as soon as the page opens; one tap on the player's speaker
+       button brings the sound. The click handler stays as a fallback —
+       if a browser refuses autoplay, the loaded player still shows its
+       own play button, and tapping the box loads it the plain way. */
+    loadDrivePlayer(screeningPlayer, SCREENING_AUTOPLAY_SRC, "Test broadcast — Rip the Runway, the full show (full video)", "The broadcast didn't load inside this box.", "Watch the broadcast on YouTube");
     screeningPlay.addEventListener("click", function(){
       loadDrivePlayer(screeningPlayer, SCREENING_SRC, "Test broadcast — Rip the Runway, the full show (full video)", "The broadcast didn't load inside this box.", "Watch the broadcast on YouTube");
     });
