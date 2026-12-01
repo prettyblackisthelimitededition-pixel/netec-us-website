@@ -516,7 +516,7 @@
         <button type="button" class="trailer-facade" id="trailer-play" aria-label="Play the ICONS — IN THEIR OWN VOICE trailer">
           <span class="trailer-play-disc" aria-hidden="true">▶</span>
           <span class="trailer-facade-title">ICONS — IN THEIR OWN VOICE</span>
-          <span class="trailer-facade-sub">Tap to play the trailer</span>
+          <span class="trailer-facade-sub">Tap to open — it starts playing on its own</span>
         </button>
       </div>
       <p class="trailer-fallback">If the trailer box stays black, tap the full-screen button on the player — or <a href="https://youtu.be/t_vkMl4VZk4" target="_blank" rel="noopener">watch the trailer on YouTube&nbsp;→</a></p>
@@ -546,11 +546,11 @@
             <button type="button" class="trailer-facade" id="cinema-play" aria-label="Play the film on the cinema screen">
               <span class="trailer-play-disc" aria-hidden="true">▶</span>
               <span class="trailer-facade-title" id="cinema-facade-title">BeBop Bip Bam — Part 1</span>
-              <span class="trailer-facade-sub">Tap to play — full video, picture and sound together</span>
+              <span class="trailer-facade-sub">Pick a film below — it starts playing on its own</span>
             </button>
           </div>
           <div class="cinema-label"><span>Now playing in full: <strong id="cinema-now">BeBop Bip Bam — Part 1</strong></span><span class="full-badge">Full video</span></div>
-          <p class="cinema-fallback">If the screen stays black, <a id="cinema-fallback-link" href="https://www.youtube.com/embed/vUfjZOKKYdM" target="_blank" rel="noopener">watch this film full-screen&nbsp;→</a></p>
+          <p class="cinema-fallback">Films start playing on their own, muted — tap the speaker button on the player for sound. If the screen stays black, <a id="cinema-fallback-link" href="https://www.youtube.com/embed/vUfjZOKKYdM" target="_blank" rel="noopener">watch this film full-screen&nbsp;→</a></p>
           <div class="playlist" role="group" aria-label="Choose a film to watch in full">
             <h4>Cinematic cinema — watch in full</h4>
             <button type="button" class="film-btn" data-film="bebop" aria-pressed="true"><span class="play-ico" aria-hidden="true">▶</span><span><span class="film-t">BeBop Bip Bam — Part 1</span><span class="film-s">Final Package · Full video</span></span></button>
@@ -866,10 +866,11 @@
   var cinemaNow = document.getElementById("cinema-now");
   var currentFilm = "bebop";
   var cinemaPlaying = false;
+  function autoplaySrc(src){ return src + "?autoplay=1&mute=1&playsinline=1&rel=0"; }
   function playCinemaFilm(){
     var film = FILMS[currentFilm]; if (!film || !cinemaScreen) return;
     cinemaPlaying = true;
-    loadDrivePlayer(cinemaScreen, film.src, "Cinematic cinema — " + film.title + " (full video)", "The film didn't load inside this box.", "Watch " + film.title + " full-screen");
+    loadDrivePlayer(cinemaScreen, autoplaySrc(film.src), "Cinematic cinema — " + film.title + " (full video)", "The film didn't load inside this box.", "Watch " + film.title + " full-screen");
   }
   function setFilm(key){
     var film = FILMS[key]; if (!film) return;
@@ -880,7 +881,9 @@
     document.querySelectorAll(".film-btn").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-film") === key ? "true" : "false");
     });
-    if (cinemaPlaying) playCinemaFilm();
+    /* Her word, Dec 1: opening a film starts it — a title tap loads the
+       film already playing (muted; the speaker button gives sound). */
+    playCinemaFilm();
   }
   document.querySelectorAll(".film-btn").forEach(function(btn){
     btn.addEventListener("click", function(){ setFilm(btn.getAttribute("data-film")); });
@@ -891,11 +894,12 @@
 
   /* ---------- Featured trailer: tap to play, with a way out if the box stays black ---------- */
   var TRAILER_SRC = "https://www.youtube.com/embed/t_vkMl4VZk4";
+  var TRAILER_AUTOPLAY_SRC = TRAILER_SRC + "?autoplay=1&mute=1&playsinline=1&rel=0";
   var trailerScreen = document.getElementById("trailer-screen");
   var trailerPlay = document.getElementById("trailer-play");
   if (trailerScreen && trailerPlay){
     trailerPlay.addEventListener("click", function(){
-      loadDrivePlayer(trailerScreen, TRAILER_SRC, "ICONS — IN THEIR OWN VOICE — featured trailer (full video)", "The trailer didn't load inside this box.", "Watch the trailer on YouTube");
+      loadDrivePlayer(trailerScreen, TRAILER_AUTOPLAY_SRC, "ICONS — IN THEIR OWN VOICE — featured trailer (full video)", "The trailer didn't load inside this box.", "Watch the trailer on YouTube");
     });
   }
 })();
